@@ -1,6 +1,6 @@
 <div align="center">
 
-# Yuri Ornellas 👋
+# Hi!, I am Yuri Ornellas 👋
 
 ### Junior Game Development · Technical Game QA · Technical Operations
 
