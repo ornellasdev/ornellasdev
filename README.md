@@ -32,7 +32,7 @@ I'm a Brazilian IT and esports professional moving into game development and tec
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ornellasdev&amp;show_icons=true&amp;theme=dracula&amp;custom_title=Yuri%20Ornellas%27%20GitHub%20Stats&amp;title_color=58A6FF&amp;ring_color=58A6FF" alt="Yuri Ornellas' GitHub activity statistics" />
+  <img src="https://raw.githubusercontent.com/ornellasdev/ornellasdev/main/assets/github-activity.svg" alt="Yuri Ornellas' GitHub activity statistics" />
 </p>
 
 <p align="center">
