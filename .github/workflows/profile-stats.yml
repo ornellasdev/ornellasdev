@@ -60,13 +60,13 @@ jobs:
           <circle cx="300" cy="107" r="35" fill="none" stroke="#58a6ff" stroke-width="5" pathLength="100" stroke-dasharray="{100 * score:.2f} 100" transform="rotate(-90 300 107)"/>
           <text x="300" y="116" text-anchor="middle" font-size="27" font-weight="bold">{rank}</text>
           <text x="300" y="162" text-anchor="middle" fill="#bdc1d1" font-size="12">Rank</text></g></svg>'''
-          target = Path("assets/github-activity.svg")
+          target = Path("assets/github-activity-ranked.svg")
           target.parent.mkdir(parents=True, exist_ok=True)
           target.write_text(svg + "\n")
           PY
       - name: Publish updated card
         run: |
-          git add assets/github-activity.svg
+          git add assets/github-activity-ranked.svg
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity statistics'
           git push
