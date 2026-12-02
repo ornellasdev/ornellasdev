@@ -18,25 +18,48 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api graphql -f query='{user(login:"ornellasdev"){contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions}}}' > "$RUNNER_TEMP/activity.json"
+          gh api graphql -f query='{user(login:"ornellasdev"){followers{totalCount} pullRequests{totalCount} issues{totalCount} repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:STARGAZERS,direction:DESC}){nodes{stargazerCount}} contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions}}}' > "$RUNNER_TEMP/activity.json"
           python3 - <<'PY'
           import json
           import os
           from pathlib import Path
 
-          stats = json.loads((Path(os.environ["RUNNER_TEMP"]) / "activity.json").read_text())["data"]["user"]["contributionsCollection"]
+          user = json.loads((Path(os.environ["RUNNER_TEMP"]) / "activity.json").read_text())["data"]["user"]
+          stats = user["contributionsCollection"]
+
+          # Rank formula from github-readme-stats/src/calculateRank.js.
+          def contribution_score(count, median):
+              return 1 - 2 ** (-count / median)
+
+          stars = sum(repo["stargazerCount"] for repo in user["repositories"]["nodes"])
+          followers = user["followers"]["totalCount"]
+          score = (
+              2 * contribution_score(stats["totalCommitContributions"], 250)
+              + 3 * contribution_score(user["pullRequests"]["totalCount"], 50)
+              + contribution_score(user["issues"]["totalCount"], 25)
+              + contribution_score(stats["totalPullRequestReviewContributions"], 2)
+              + 4 * stars / (stars + 50)
+              + followers / (followers + 10)
+          ) / 12
+          percentile = 100 * (1 - score)
+          levels = [(1, "S"), (12.5, "A+"), (25, "A"), (37.5, "A-"), (50, "B+"), (62.5, "B"), (75, "B-"), (87.5, "C+"), (100, "C")]
+          rank = next(level for limit, level in levels if percentile <= limit)
           metrics = [("Commits", "totalCommitContributions"), ("Pull requests", "totalPullRequestContributions"), ("Issues opened", "totalIssueContributions"), ("Pull request reviews", "totalPullRequestReviewContributions")]
           rows = []
           for index, (label, key) in enumerate(metrics):
               y = 90 + 24 * index
-              rows.append(f'<text x="24" y="{y}">{label}</text><text x="350" y="{y}" text-anchor="end">{int(stats[key]):,}</text>')
+              rows.append(f'<text x="24" y="{y}">{label}</text><text x="205" y="{y}" text-anchor="end">{int(stats[key]):,}</text>')
           svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="376" height="182" viewBox="0 0 376 182" role="img" aria-labelledby="title">
-          <title id="title">Yuri Ornellas’ GitHub activity over the past year</title>
+          <title id="title">Yuri Ornellas’ GitHub activity over the past year. GitHub Readme Stats rank {rank}</title>
           <rect x=".5" y=".5" width="375" height="181" rx="6" fill="#282a36" stroke="#b9bcc6"/>
           <g font-family="Segoe UI, sans-serif" fill="#f8f8f2" font-size="14">
           <text x="24" y="34" fill="#58a6ff" font-size="19" font-weight="bold">Yuri Ornellas’ GitHub Stats</text>
           <text x="24" y="56" fill="#bdc1d1" font-size="12">Public contributions · Past 12 months</text>
-          {''.join(rows)}</g></svg>'''
+          {''.join(rows)}
+          <circle cx="300" cy="107" r="35" fill="none" stroke="#36465b" stroke-width="5"/>
+          <circle cx="300" cy="107" r="35" fill="none" stroke="#58a6ff" stroke-width="5" pathLength="100" stroke-dasharray="{100 * score:.2f} 100" transform="rotate(-90 300 107)"/>
+          <text x="300" y="116" text-anchor="middle" font-size="27" font-weight="bold">{rank}</text>
+          <text x="300" y="162" text-anchor="middle" fill="#bdc1d1" font-size="12">Rank</text></g></svg>'''
           target = Path("assets/github-activity.svg")
           target.parent.mkdir(parents=True, exist_ok=True)
           target.write_text(svg + "\n")
