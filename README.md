@@ -32,7 +32,7 @@ I'm a Brazilian IT and esports professional moving into game development and tec
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ornellasdev/ornellasdev/main/assets/github-activity.svg" alt="Yuri Ornellas' GitHub activity statistics" />
+  <img src="https://raw.githubusercontent.com/ornellasdev/ornellasdev/main/assets/github-activity.svg?layout=rank" alt="Yuri Ornellas' GitHub activity statistics" />
 </p>
 
 <p align="center">
