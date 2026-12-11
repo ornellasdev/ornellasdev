@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="158" viewBox="0 0 376 158" role="img" aria-labelledby="title">
+<title id="title">Most Used Languages</title>
+<rect x=".5" y=".5" width="375" height="157" rx="6" fill="#282a36" stroke="#b9bcc6"/>
+<g font-family="Segoe UI, sans-serif" fill="#f8f8f2">
+<text x="24" y="34" font-size="19" font-weight="bold" fill="#58a6ff">Most Used Languages</text>
+<rect x="24.000" y="52" width="182.878" height="9" fill="#3572A5"/>
+<circle cx="28" cy="88" r="5" fill="#3572A5"/><text x="38" y="92" font-size="12">Python 55.76%</text>
+<rect x="206.878" y="52" width="99.630" height="9" fill="#7355dd"/>
+<circle cx="28" cy="110" r="5" fill="#7355dd"/><text x="38" y="114" font-size="12">C# 30.37%</text>
+<rect x="306.508" y="52" width="35.627" height="9" fill="#89e051"/>
+<circle cx="28" cy="132" r="5" fill="#89e051"/><text x="38" y="136" font-size="12">Shell 10.86%</text>
+<rect x="342.135" y="52" width="5.887" height="9" fill="#384d54"/>
+<circle cx="203" cy="88" r="5" fill="#384d54"/><text x="213" y="92" font-size="12">Just 1.79%</text>
+<rect x="348.023" y="52" width="3.977" height="9" fill="#384d54"/>
+<circle cx="203" cy="110" r="5" fill="#384d54"/><text x="213" y="114" font-size="12">Dockerfile 1.21%</text>
+</g></svg>
