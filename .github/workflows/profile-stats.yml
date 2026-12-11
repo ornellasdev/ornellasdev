@@ -64,9 +64,53 @@ jobs:
           target.parent.mkdir(parents=True, exist_ok=True)
           target.write_text(svg + "\n")
           PY
-      - name: Publish updated card
+      - name: Render public repository languages
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add assets/github-activity-ranked.svg
+          gh api graphql --paginate --slurp -f query='query($endCursor:String){user(login:"ornellasdev"){repositories(first:100,after:$endCursor,ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false){pageInfo{hasNextPage endCursor} nodes{languages(first:100,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}' > "$RUNNER_TEMP/languages.json"
+          python3 - <<'PY'
+          from collections import Counter
+          from html import escape
+          import json
+          import os
+          from pathlib import Path
+
+          totals = Counter()
+          colors = {}
+          pages = json.loads((Path(os.environ["RUNNER_TEMP"]) / "languages.json").read_text())
+          for page in pages:
+              for repo in page["data"]["user"]["repositories"]["nodes"]:
+                  for edge in repo["languages"]["edges"]:
+                      name = edge["node"]["name"]
+                      totals[name] += edge["size"]
+                      colors[name] = edge["node"]["color"] or "#8b949e"
+
+          top = totals.most_common(5)
+          total = sum(size for _, size in top)
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="376" height="158" viewBox="0 0 376 158" role="img" aria-labelledby="title">',
+                 '<title id="title">Most Used Languages</title>',
+                 '<rect x=".5" y=".5" width="375" height="157" rx="6" fill="#282a36" stroke="#b9bcc6"/>',
+                 '<g font-family="Segoe UI, sans-serif" fill="#f8f8f2">',
+                 '<text x="24" y="34" font-size="19" font-weight="bold" fill="#58a6ff">Most Used Languages</text>']
+          left = 24
+          for index, (name, size) in enumerate(top):
+              share = size / total
+              width = share * 328
+              x = 28 + (index // 3) * 175
+              y = 92 + (index % 3) * 22
+              color = colors[name]
+              svg.append(f'<rect x="{left:.3f}" y="52" width="{width:.3f}" height="9" fill="{color}"/>')
+              svg.append(f'<circle cx="{x}" cy="{y-4}" r="5" fill="{color}"/><text x="{x+10}" y="{y}" font-size="12">{escape(name)} {share:.2%}</text>')
+              left += width
+          if not top:
+              svg.append('<text x="24" y="92">No language data available</text>')
+          svg.append('</g></svg>')
+          Path("assets/github-languages.svg").write_text("\n".join(svg) + "\n")
+          PY
+      - name: Publish updated cards
+        run: |
+          git add assets/github-activity-ranked.svg assets/github-languages.svg
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub activity statistics'
           git push
