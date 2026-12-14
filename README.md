@@ -4,7 +4,7 @@
 
 ### Junior Game Development · Technical Game QA · Technical Operations
 
-**Unity 6 · C# · NUnit · Unreal Engine 5 · Blueprints · Python · GitHub Actions · Linux**
+**Unity 6 · C# · Unreal Engine 5 · C++ · Blueprints · TypeScript · React · Python · Linux**
 
 📍 Brazil · Open to international remote opportunities and relocation
 
@@ -19,6 +19,17 @@
 ## About me
 
 I'm a Brazilian IT and esports professional moving into game development and technical game QA. I build small playable prototypes so I can follow a problem from the player's input through gameplay code, collision and on-screen feedback. My background includes systems support, incident investigation and technical operations.
+
+## Currently building
+
+I'm actively building full playable games and tools across Unreal Engine 5 (C++), Web/Multiplayer (TypeScript), and Linux gaming:
+
+| Project | Stack | Focus | Link |
+| --- | --- | --- | --- |
+| **Rei do Leilão** | TypeScript · React · Socket.IO · SQLite | Real-time multiplayer football auction & 2D tactical match simulation with 6 game modes, squad chemistry, bench fatigue/substitutions, mystery lots & powers, 6 bot personalities, and a 7-tier Ranked ladder. | [ornellasdev/Reidoleilao](https://github.com/ornellasdev/Reidoleilao) |
+| **KICKS** | Unreal Engine 5 · C++ · Blueprints | Competitive football game focused on responsiveness, independent ball physics, 100% manual defending, high mechanical ceiling, and zero pay-to-win. | [ornellasdev/Kicks](https://github.com/ornellasdev/Kicks) |
+| **OrnOS** | Linux · Shell | Brazilian Linux distribution tailored for gaming. | [ornellasdev/ornos](https://github.com/ornellasdev/ornos) |
+| **OrnSoft** *(Private)* | TypeScript · Web | Modern web platform for integrated administrative and clinical management of multidisciplinary child-development clinics. | — |
 
 ## Portfolio highlights
 
@@ -39,6 +50,9 @@ I'm a Brazilian IT and esports professional moving into game development and tec
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Unity-Dark.svg" width="42" height="42" alt="Unity" title="Unity" />
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/CS.svg" width="42" height="42" alt="C#" title="C#" />
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/UnrealEngine.svg" width="42" height="42" alt="Unreal Engine" title="Unreal Engine" />
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/CPP.svg" width="42" height="42" alt="C++" title="C++" />
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/TypeScript.svg" width="42" height="42" alt="TypeScript" title="TypeScript" />
+  <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/React-Dark.svg" width="42" height="42" alt="React" title="React" />
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Python-Dark.svg" width="42" height="42" alt="Python" title="Python" />
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/GithubActions-Dark.svg" width="42" height="42" alt="GitHub Actions" title="GitHub Actions" />
   <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Linux-Dark.svg" width="42" height="42" alt="Linux" title="Linux" />
@@ -77,7 +91,7 @@ The player can move, jump, take damage, activate a checkpoint and respawn. One q
 
 ## Skills and toolkit
 
-- **Gameplay programming:** C# components and models in Unity, Blueprint interactions and state transitions in Unreal.
+- **Gameplay programming:** C++ & Blueprints in Unreal Engine 5, C# components and models in Unity, and real-time web games in TypeScript, React, and Socket.IO.
 - **Technical QA:** exploratory charters, negative and boundary cases, collision sampling, defect reproduction, visual retesting and execution reports.
 - **Automation and tooling:** NUnit, Unity Test Framework, Unreal Functional Testing, Python, Tree-sitter C#, GitHub Actions and Bash on Linux.
 - **Technical operations:** incident investigation, troubleshooting, documentation and cross-team coordination.
