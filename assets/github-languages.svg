@@ -3,14 +3,14 @@
 <rect x=".5" y=".5" width="375" height="157" rx="6" fill="#282a36" stroke="#b9bcc6"/>
 <g font-family="Segoe UI, sans-serif" fill="#f8f8f2">
 <text x="24" y="34" font-size="19" font-weight="bold" fill="#58a6ff">Most Used Languages</text>
-<rect x="24.000" y="52" width="243.194" height="9" fill="#f34b7d"/>
-<circle cx="28" cy="88" r="5" fill="#f34b7d"/><text x="38" y="92" font-size="12">C++ 74.14%</text>
-<rect x="267.194" y="52" width="35.498" height="9" fill="#3572A5"/>
-<circle cx="28" cy="110" r="5" fill="#3572A5"/><text x="38" y="114" font-size="12">Python 10.82%</text>
-<rect x="302.692" y="52" width="27.614" height="9" fill="#3178c6"/>
-<circle cx="28" cy="132" r="5" fill="#3178c6"/><text x="38" y="136" font-size="12">TypeScript 8.42%</text>
-<rect x="330.306" y="52" width="13.527" height="9" fill="#7355dd"/>
-<circle cx="203" cy="88" r="5" fill="#7355dd"/><text x="213" y="92" font-size="12">C# 4.12%</text>
-<rect x="343.833" y="52" width="8.167" height="9" fill="#336790"/>
-<circle cx="203" cy="110" r="5" fill="#336790"/><text x="213" y="114" font-size="12">PLpgSQL 2.49%</text>
+<rect x="24.000" y="52" width="155.795" height="9" fill="#f34b7d"/>
+<circle cx="28" cy="88" r="5" fill="#f34b7d"/><text x="38" y="92" font-size="12">C++ 47.50%</text>
+<rect x="179.795" y="52" width="137.928" height="9" fill="#3178c6"/>
+<circle cx="28" cy="110" r="5" fill="#3178c6"/><text x="38" y="114" font-size="12">TypeScript 42.05%</text>
+<rect x="317.723" y="52" width="23.412" height="9" fill="#3572A5"/>
+<circle cx="28" cy="132" r="5" fill="#3572A5"/><text x="38" y="136" font-size="12">Python 7.14%</text>
+<rect x="341.135" y="52" width="6.798" height="9" fill="#7355dd"/>
+<circle cx="203" cy="88" r="5" fill="#7355dd"/><text x="213" y="92" font-size="12">C# 2.07%</text>
+<rect x="347.932" y="52" width="4.068" height="9" fill="#336790"/>
+<circle cx="203" cy="110" r="5" fill="#336790"/><text x="213" y="114" font-size="12">PLpgSQL 1.24%</text>
 </g></svg>
