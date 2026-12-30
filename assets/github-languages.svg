@@ -3,14 +3,14 @@
 <rect x=".5" y=".5" width="375" height="157" rx="6" fill="#282a36" stroke="#b9bcc6"/>
 <g font-family="Segoe UI, sans-serif" fill="#f8f8f2">
 <text x="24" y="34" font-size="19" font-weight="bold" fill="#58a6ff">Most Used Languages</text>
-<rect x="24.000" y="52" width="221.331" height="9" fill="#3178c6"/>
-<circle cx="28" cy="88" r="5" fill="#3178c6"/><text x="38" y="92" font-size="12">TypeScript 67.48%</text>
-<rect x="245.331" y="52" width="47.903" height="9" fill="#f34b7d"/>
-<circle cx="28" cy="110" r="5" fill="#f34b7d"/><text x="38" y="114" font-size="12">C++ 14.60%</text>
-<rect x="293.234" y="52" width="22.497" height="9" fill="#f1e05a"/>
-<circle cx="28" cy="132" r="5" fill="#f1e05a"/><text x="38" y="136" font-size="12">JavaScript 6.86%</text>
-<rect x="315.731" y="52" width="21.587" height="9" fill="#336790"/>
-<circle cx="203" cy="88" r="5" fill="#336790"/><text x="213" y="92" font-size="12">PLpgSQL 6.58%</text>
-<rect x="337.318" y="52" width="14.682" height="9" fill="#663399"/>
-<circle cx="203" cy="110" r="5" fill="#663399"/><text x="213" y="114" font-size="12">CSS 4.48%</text>
+<rect x="24.000" y="52" width="222.133" height="9" fill="#3178c6"/>
+<circle cx="28" cy="88" r="5" fill="#3178c6"/><text x="38" y="92" font-size="12">TypeScript 67.72%</text>
+<rect x="246.133" y="52" width="46.208" height="9" fill="#f34b7d"/>
+<circle cx="28" cy="110" r="5" fill="#f34b7d"/><text x="38" y="114" font-size="12">C++ 14.09%</text>
+<rect x="292.342" y="52" width="22.623" height="9" fill="#f1e05a"/>
+<circle cx="28" cy="132" r="5" fill="#f1e05a"/><text x="38" y="136" font-size="12">JavaScript 6.90%</text>
+<rect x="314.965" y="52" width="22.451" height="9" fill="#336790"/>
+<circle cx="203" cy="88" r="5" fill="#336790"/><text x="213" y="92" font-size="12">PLpgSQL 6.84%</text>
+<rect x="337.415" y="52" width="14.585" height="9" fill="#663399"/>
+<circle cx="203" cy="110" r="5" fill="#663399"/><text x="213" y="114" font-size="12">CSS 4.45%</text>
 </g></svg>
